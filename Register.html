@@ -1,0 +1,131 @@
+<html>
+<head>
+  <meta charset="UTF-8">
+
+  <title>Register</title>
+
+  <style>
+
+    body{
+      font-family: Arial, sans-serif;
+      background:#f4f4f4;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .container{
+      background:white;
+      padding:25px;
+      width:350px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input{
+      width:100%;
+      padding:10px;
+      margin:10px 0;
+    }
+
+    button{
+      width:100%;
+      padding:10px;
+      background:#007bff;
+      color:white;
+      border:none;
+      cursor:pointer;
+    }
+
+  </style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Register</h2>
+
+<form id="registerForm">
+
+<label>Username:</label>
+<input type="text" id="username" required>
+
+<label>Password:</label>
+<input type="password" id="password" required>
+
+<label>Email:</label>
+<input type="email" id="email" required>
+
+<label>Full Name:</label>
+<input type="text" id="fullname" required>
+
+<button type="submit">Register</button>
+
+</form>
+
+<br>
+
+<a href="login.html">
+<center>Already have account? Login</center>
+</a>
+
+</div>
+
+<script>
+
+document.getElementById("registerForm")
+.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const data = {
+
+        username: document.getElementById("username").value,
+
+        password: document.getElementById("password").value,
+
+        email: document.getElementById("email").value,
+
+        fullname: document.getElementById("fullname").value
+    };
+
+    try{
+
+        const response = await fetch("/register", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.text();
+
+        alert(result);
+
+        console.log(result);
+
+        if(result === "Registration Successful"){
+
+            window.location.href = "login.html";
+        }
+
+    }
+    catch(error){
+
+        console.log(error);
+
+        alert("Error connecting to server");
+    }
+
+});
+
+</script>
+
+</body>
+</html>

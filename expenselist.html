@@ -1,0 +1,77 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Expense List</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f4f4;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    margin:10px 0;
+    border-radius:8px;
+    box-shadow:0 0 5px rgba(0,0,0,0.1);
+}
+
+h2{
+    margin:0;
+    color:#05982e;
+}
+
+p{
+    margin:5px 0;
+    color:#555;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1><Center>Expense List</Center></h1>
+
+<div id="expenseList"></div>
+
+</div>
+
+<script>
+
+async function loadExpenses(){
+
+    const res = await fetch("/expenses");
+    const data = await res.json();
+
+    let html = "";
+
+    data.forEach(exp => {
+
+        html += `
+            <div class="card">
+                <h2>${exp.expenseName}</h2>
+                <p><b>Amount:</b> ₹${exp.amount}</p>
+                <p><b>Date:</b> ${exp.date}</p>
+            </div>
+        `;
+    });
+
+    document.getElementById("expenseList").innerHTML = html;
+}
+
+loadExpenses();
+
+</script>
+
+</body>
+</html>
